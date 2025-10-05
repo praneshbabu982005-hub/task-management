@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/axios';
 import { useAuth } from '../contexts/AuthContext';
 import { 
   FiArrowLeft, 
@@ -28,7 +28,7 @@ const TaskDetail = () => {
 
   const fetchTask = useCallback(async () => {
     try {
-      const response = await axios.get(`/api/tasks/${id}`);
+        const response = await api.get(`/api/tasks/${id}`);
       setTask(response.data);
     } catch (error) {
       console.error('Error fetching task:', error);
@@ -44,7 +44,7 @@ const TaskDetail = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await axios.get('/api/users');
+      const response = await api.get('/api/users');
       setUsers(response.data);
     } catch (error) {
       console.error('Error fetching users:', error);
@@ -55,7 +55,7 @@ const TaskDetail = () => {
     if (!window.confirm('Are you sure you want to delete this task?')) return;
 
     try {
-      await axios.delete(`/api/tasks/${id}`);
+      await api.delete(`/api/tasks/${id}`);
       navigate('/tasks');
     } catch (error) {
       console.error('Error deleting task:', error);
@@ -66,7 +66,7 @@ const TaskDetail = () => {
     try {
       setError('');
       setSuccess('');
-      await axios.put(`/api/tasks/${id}`, { status: newStatus });
+      await api.put(`/api/tasks/${id}`, { status: newStatus });
       setSuccess('Task status updated successfully!');
       fetchTask();
       setTimeout(() => setSuccess(''), 3000);
@@ -81,7 +81,7 @@ const TaskDetail = () => {
     try {
       setError('');
       setSuccess('');
-      await axios.put(`/api/tasks/${id}`, { assignedTo: newAssignedTo || null });
+      await api.put(`/api/tasks/${id}`, { assignedTo: newAssignedTo || null });
       setEditingAssignment(false);
       setNewAssignedTo('');
       setSuccess('Task assignment updated successfully!');
@@ -110,7 +110,7 @@ const TaskDetail = () => {
 
     setSubmitting(true);
     try {
-      await axios.post(`/api/tasks/${id}/comments`, { text: comment });
+      await api.post(`/api/tasks/${id}/comments`, { text: comment });
       setComment('');
       fetchTask();
     } catch (error) {

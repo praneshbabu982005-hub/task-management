@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../config/axios';
 import { useAuth } from '../contexts/AuthContext';
 import { 
   FiUsers, 
@@ -25,8 +25,8 @@ const AdminPanel = () => {
   const fetchAdminData = async () => {
     try {
       const [usersResponse, statsResponse] = await Promise.all([
-        axios.get('/api/users'),
-        axios.get('/api/users/stats/overview')
+        api.get('/api/users'),
+        api.get('/api/users/stats/overview')
       ]);
 
       setUsers(usersResponse.data);
@@ -44,7 +44,7 @@ const AdminPanel = () => {
     }
 
     try {
-      await axios.delete(`/api/users/${userId}`);
+      await api.delete(`/api/users/${userId}`);
       fetchAdminData();
     } catch (error) {
       console.error('Error deleting user:', error);
@@ -53,7 +53,7 @@ const AdminPanel = () => {
 
   const handleUpdateUser = async (userId, userData) => {
     try {
-      await axios.put(`/api/users/${userId}`, userData);
+      await api.put(`/api/users/${userId}`, userData);
       setShowUserModal(false);
       setSelectedUser(null);
       fetchAdminData();

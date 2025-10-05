@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import axios from 'axios';
+import api from '../config/axios';
 import { FiUser, FiMail, FiCalendar, FiShield, FiEdit, FiSave, FiX } from 'react-icons/fi';
 
 const Profile = () => {
@@ -37,7 +37,7 @@ const Profile = () => {
 
     setLoading(true);
     try {
-      const response = await axios.put(`/api/users/${user._id}`, formData);
+      const response = await api.put(`/api/users/${user._id}`, formData);
       updateUser(response.data);
       setIsEditing(false);
       setErrors({});

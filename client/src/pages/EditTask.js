@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/axios';
 import { FiSave, FiX, FiUser, FiCalendar, FiTag } from 'react-icons/fi';
 
 const EditTask = () => {
@@ -25,8 +25,8 @@ const EditTask = () => {
   const fetchTaskAndUsers = useCallback(async () => {
     try {
       const [taskResponse, usersResponse] = await Promise.all([
-        axios.get(`/api/tasks/${id}`),
-        axios.get('/api/users')
+        api.get(`/api/tasks/${id}`),
+        api.get('/api/users')
       ]);
 
       const task = taskResponse.data;
@@ -85,7 +85,7 @@ const EditTask = () => {
     setErrors({});
     setSuccess('');
     try {
-      await axios.put(`/api/tasks/${id}`, formData);
+      await api.put(`/api/tasks/${id}`, formData);
       setSuccess('Task updated successfully!');
       setTimeout(() => navigate(`/tasks/${id}`), 1500);
     } catch (error) {

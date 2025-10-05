@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/axios';
 import { useDashboard } from '../contexts/DashboardContext';
 import toast from 'react-hot-toast';
 import { FiSave, FiX, FiCalendar, FiTag } from 'react-icons/fi';
@@ -50,7 +50,7 @@ const CreateTask = () => {
 
     setLoading(true);
     try {
-      await axios.post('/api/tasks', formData);
+      await api.post('/api/tasks', formData);
       refreshDashboard(); // Refresh dashboard statistics
       toast.success('Task created successfully!');
       navigate('/tasks');

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../config/axios';
 import toast from 'react-hot-toast';
 
 const AuthContext = createContext();
@@ -20,9 +20,9 @@ export const AuthProvider = ({ children }) => {
   // Set up axios defaults
   useEffect(() => {
     if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`;
     } else {
-      delete axios.defaults.headers.common['Authorization'];
+      delete api.defaults.headers.common['Authorization'];
     }
   }, [token]);
 
@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
     const checkAuth = async () => {
       if (token) {
         try {
-          const response = await axios.get('/api/auth/me');
+          const response = await api.get('/api/auth/me');
           setUser(response.data);
         } catch (error) {
           console.error('Auth check failed:', error);
@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post('/api/auth/login', { email, password });
+      const response = await api.post('/api/auth/login', { email, password });
       const { token: newToken, user: userData } = response.data;
       
       setToken(newToken);
@@ -64,7 +64,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password) => {
     try {
-      const response = await axios.post('/api/auth/register', {
+      const response = await api.post('/api/auth/register', {
         name,
         email,
         password
@@ -81,7 +81,7 @@ export const AuthProvider = ({ children }) => {
 
   const verifyEmail = async (email, otp) => {
     try {
-      const response = await axios.post('/api/auth/verify-email', { email, otp });
+      const response = await api.post('/api/auth/verify-email', { email, otp });
       const { token: newToken, user: userData } = response.data;
       
       setToken(newToken);
@@ -99,7 +99,7 @@ export const AuthProvider = ({ children }) => {
 
   const forgotPassword = async (email) => {
     try {
-      await axios.post('/api/auth/forgot-password', { email });
+      await api.post('/api/auth/forgot-password', { email });
       toast.success('Password reset code sent to your email');
       return { success: true };
     } catch (error) {
@@ -111,7 +111,7 @@ export const AuthProvider = ({ children }) => {
 
   const resetPassword = async (email, otp, newPassword) => {
     try {
-      await axios.post('/api/auth/reset-password', { email, otp, newPassword });
+      await api.post('/api/auth/reset-password', { email, otp, newPassword });
       toast.success('Password reset successful!');
       return { success: true };
     } catch (error) {
@@ -125,7 +125,7 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');
-    delete axios.defaults.headers.common['Authorization'];
+    delete api.defaults.headers.common['Authorization'];
     toast.success('Logged out successfully');
   };
 
@@ -145,7 +145,7 @@ export const AuthProvider = ({ children }) => {
 
   const handleGoogleCallback = async (token) => {
     try {
-      const response = await axios.post('/api/auth/google/verify', { token });
+      const response = await api.post('/api/auth/google/verify', { token });
       const { token: newToken, user: userData } = response.data;
       
       setToken(newToken);

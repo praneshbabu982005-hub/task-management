@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/axios';
 import { useDashboard } from '../contexts/DashboardContext';
 import { 
   FiPlus, 
@@ -40,7 +40,7 @@ const Tasks = () => {
         ...filters
       });
 
-      const response = await axios.get(`/api/tasks?${params}`);
+      const response = await api.get(`/api/tasks?${params}`);
       setTasks(response.data.tasks);
       setPagination(response.data.pagination);
     } catch (error) {
@@ -66,7 +66,7 @@ const Tasks = () => {
     if (!window.confirm('Are you sure you want to delete this task?')) return;
 
     try {
-      await axios.delete(`/api/tasks/${taskId}`);
+      await api.delete(`/api/tasks/${taskId}`);
       fetchTasks();
       refreshDashboard(); // Refresh dashboard statistics
     } catch (error) {
@@ -76,7 +76,7 @@ const Tasks = () => {
 
   const handleStatusChange = async (taskId, newStatus) => {
     try {
-      await axios.put(`/api/tasks/${taskId}`, { status: newStatus });
+      await api.put(`/api/tasks/${taskId}`, { status: newStatus });
       fetchTasks();
       refreshDashboard(); // Refresh dashboard statistics
     } catch (error) {

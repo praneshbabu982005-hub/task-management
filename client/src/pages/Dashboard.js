@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../config/axios';
 import { useAuth } from '../contexts/AuthContext';
 import { useDashboard } from '../contexts/DashboardContext';
 import { 
@@ -24,8 +24,8 @@ const Dashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [statsResponse, tasksResponse] = await Promise.all([
-          axios.get('/api/tasks/stats/overview'),
-          axios.get('/api/tasks?limit=5')
+          api.get('/api/tasks/stats/overview'),
+          api.get('/api/tasks?limit=5')
         ]);
 
         setStats(statsResponse.data);
